@@ -2,7 +2,7 @@
 
 **The epigenome switchboard is a web app that enables scientists to integrate large-scale epigenome data across databases via an API.**
 
-It is made up of a series of *data providers* and *data hubs* that together provide fast web and API access to data from many different public data sources. Via a [subscription interface](/howto-subscribe/), users can add new public or private data providers into their switchboards, enabling them to easily integrate their own data with other curated data resources via the hub.
+It is made up of a series of *data providers* and *data hubs* that together provide fast web and API access to data from many different public data sources. Via a [subscription interface](howto-subscribe.md), users can add new public or private data providers into their switchboards, enabling them to easily integrate their own data with other curated data resources via the hub.
 
 
 
@@ -25,7 +25,7 @@ The vocabulary server provides common terms so that distributed data sources can
 
 ### 2. One or more data providers
 
-The data provider is a generic server that hosts actual epigenome data. The data is stored as *regions* (*a.k.a.* segments, or genomic intervals). This is a RESTful server that provides access to the raw data via the [data provider API](/provider-api/) (which is still under development). There will be many data providers, and we aim to provide a packaged system so that a third party with either public or private data could fit that data into a data provider instance that would integrate with the epigenome switchboard.
+The data provider is a generic server that hosts actual epigenome data. The data is stored as *regions* (*a.k.a.* segments, or genomic intervals). This is a RESTful server that provides access to the raw data via the [data provider API](provider-api.md) (which is still under development). There will be many data providers, and we aim to provide a packaged system so that a third party with either public or private data could fit that data into a data provider instance that would integrate with the epigenome switchboard.
 
 Our protoype data provider is housed here:
 
@@ -34,7 +34,7 @@ Our protoype data provider is housed here:
 
 ### 3. The hub, or query overlay server
 
-The *hub* links together data providers. A hub provides 2 things: a [web interface](http://episb.org) for user-friendly data queries, and a documented [hub API for programmatic access](/hub-api/) to integrated data. A hub connects any number of public or private data providers. Furthermore, there could be several hubs, each one connecting a different set of data providers. For example, a given hub may  focus on private data, or a certain species or data type, etc.
+The *hub* links together data providers. A hub provides 2 things: a [web interface](http://episb.org) for user-friendly data queries, and a documented [hub API for programmatic access](hub-api.md) to integrated data. A hub connects any number of public or private data providers. Furthermore, there could be several hubs, each one connecting a different set of data providers. For example, a given hub may  focus on private data, or a certain species or data type, etc.
 
 Our protoype hub is housed here:
 

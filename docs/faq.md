@@ -8,7 +8,7 @@
 
 ### What is the difference between a `Segment` and a `Region`?
 
-> A `Segment` is simply a `Region` that belongs to a `Segmentation`. In the back-end of the segmentation provider, it is assigned a `SegmentID` and can be used to [Normalize raw genome intervals](/normalize.md) into a Segmentation.
+> A `Segment` is simply a `Region` that belongs to a `Segmentation`. In the back-end of the segmentation provider, it is assigned a `SegmentID` and can be used to [Normalize raw genome intervals](howto-normalize.md) into a Segmentation.
 
 ### What is a `Segmentation`?
 

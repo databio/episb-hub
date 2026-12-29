@@ -8,7 +8,7 @@ Below we discuss different scenarios that may come up when writing tools relying
 
 During this discussion a full URL is used where the episb-provider is running by default at (*http://provider.episb.org/episb-provider*). 
 
-Depending on how an [individual installation is set up](http://code.databio.org/episb/howto-build-provider/), this URL will differ from server to server.
+Depending on how an [individual installation is set up](howto-build-provider.md), this URL will differ from server to server.
 
 ## Types of results returned ##
 

@@ -58,11 +58,11 @@ There are a lot of "FIXME" and configuration issues to get the project to produc
 
 ## Data stored in Elasticsearch ##
 
-Before we discuss the provided REST API points, read more on [how data is organized](http://code.databio.org/episb/data-organization/) in the episb-provider's Elasticsearch backend.
+Before we discuss the provided REST API points, read more on [how data is organized](data-organization.md) in the episb-provider's Elasticsearch backend.
 
 ## REST API POINTS ##
 
-We provide more in-depth information on [how to use the episb-provider programmatically](http://code.databio.org/episb/provider-api/).
+We provide more in-depth information on [how to use the episb-provider programmatically](provider-api.md).
 
 ## Future ##
 
