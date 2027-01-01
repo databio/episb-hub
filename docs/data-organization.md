@@ -1,5 +1,7 @@
 # A few notes on how data is organized in episb-provider / Elasticsearch #
 
+> The servers named on this page (`episb.org` and `provider.episb.org`) are no longer running.
+
 Several key concepts and data structures we implement are: Segment (region), Segmentation (list of regions), Annotation. There are others (such as Experiment, Study and Author) but we will focus on the first three below.
 
 ## Segment (region) ##

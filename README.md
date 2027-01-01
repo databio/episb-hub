@@ -1,74 +1,43 @@
-# Episb hub
+# Epigenome Switchboard: hub
 
-User documentation can be found at http://code.databio.org/episb
+**Archived (January 2027).** This project is no longer maintained, and its servers are no longer running. It led to [BEDbase](https://bedbase.org), which is where this work continues.
 
-## Running the app for development
+The Epigenome Switchboard (episb, 2018-2019) was a web app and API for combining epigenome data from many databases. Its main idea was to map the regions from every experiment onto shared, predefined sets of regions, so that experiments could be compared directly.
+
+<img src="docs/img/database_components.svg" alt="Diagram of the hub, the data providers and the vocabulary server" width="500">
+
+It had three parts:
+
+- **Vocabulary server**: shared terms for describing data, in [databio/bioterms](https://github.com/databio/bioterms).
+- **Data providers**: servers that held the regions and their values, in [databio/episb-provider](https://github.com/databio/episb-provider).
+- **Hub** (this repo): a web page and API that sent queries to one or more data providers.
+
+## Docs
+
+These describe the system as it was designed. Some parts were never finished.
+
+- [Why and how to normalize regions to a shared set](docs/howto-normalize.md)
+- [Query types](docs/howto-query-provider.md)
+- [How the data was organized](docs/data-organization.md)
+- [Data provider API](docs/provider-api.md)
+- [How to build a data provider](docs/howto-build-provider.md)
+- [FAQ](docs/faq.md)
+
+## Running the code
+
+The hub is a Flask app. It needs a running data provider, whose address goes in `episb-hub.cfg`:
+
+```
+Providers:
+  DefaultProvider: <address of the data provider>
+
+HubServer:
+  ServerHost: <address of this hub>
+  ServerPort: <port>
+```
+
+Start it with:
 
 ```
 FLASK_APP="main.py" flask run
 ```
-
-Point browser to http://localhost:8888/
-
-
-## Running the app in a container
-
-To build the episb-hub container locally and test, follow these steps:
-
-1. In the same directory as the `Dockerfile`:
-
-```
-$ docker build -t <docker image>:<tag optional> .
-```
-
-2. Run the container from the image you just built:
-
-```
-$ docker run -d -p 80:80 --rm --name episb-hub <docker image>:<tag>
-```
-
-3. Interact with and preview the site: http://localhost/ 
-
-4. When done, stop the container:
-
-```
-$ docker stop episb-hub
-```
-
-### Running the app in a container with development mode
-
-To run the container and have it reflect the changes, use the Dockerfile_dev to build the image:
-
-```
-$ docker build -f Dockerfile_dev -t episb .
-```
-
-To run the container:
-
-```
-$ docker run -v /path/to/host/episb-hub:/app -p 80:80 --rm --name episb-hub -e FLASK_APP=main.py -e FLASK_DEBUG=1 episb flask run --host=0.0.0.0 --port=80
-```
-
-Now the development container will be viewable on your `localhost` and update with any changes you make.
-
-## ElasticSearch
-
-Note that this site requires ElasticSearch indices as a data provider for regions, experiments, segmentations, etc. Flask looks for ES indices at port 8080 of the localhost.
-
-
-## Docs:
-
-These docs can be rendered locally for development with:
-
-```
-mkdocs serve -f mkdocs.yml
-```
-
-And can be built for deploy with:
-
-```
-RENDERED_DIR="$CODEBASE/code.databio.org/episb"
-mkdocs build -f episb-docs/mkdocs.yml -d "$RENDERED_DIR"
-```
-
-Or by running `update_docs.sh`.
